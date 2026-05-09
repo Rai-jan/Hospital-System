@@ -1,10 +1,2 @@
-﻿  main.cpp
-C:\Users\RMAJ\Desktop\Project\source\repos\HospitalSystemFinal\External\include\SFML\System\Exception.hpp(41,47): warning C4275: non dll-interface class 'std::runtime_error' used as base for dll-interface class 'sf::Exception'
-  (compiling source file 'main.cpp')
-      C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.50.35717\include\stdexcept(100,30):
-      see declaration of 'std::runtime_error'
-      C:\Users\RMAJ\Desktop\Project\source\repos\HospitalSystemFinal\External\include\SFML\System\Exception.hpp(41,23):
-      see declaration of 'sf::Exception'
-  
-C:\Users\RMAJ\Desktop\Project\source\repos\HospitalSystemFinal\HospitalSystemFinal\main.cpp(167,35): warning C4101: 'e': unreferenced local variable
-  HospitalSystemFinal.vcxproj -> C:\Users\RMAJ\Desktop\Project\source\repos\HospitalSystemFinal\Debug\HospitalSystemFinal.exe
+﻿DoctorMenu.obj : error LNK2019: unresolved external symbol "char * __cdecl changeDateANdMonth(char *)" (?changeDateANdMonth@@YAPADPAD@Z) referenced in function "private: void __thiscall DoctorMenu::viewTodaysAppointments(void)" (?viewTodaysAppointments@DoctorMenu@@AAEXXZ)
+C:\Users\RMAJ\Desktop\Project\source\repos\HospitalSystemFinal\Debug\HospitalSystemFinal.exe : fatal error LNK1120: 1 unresolved externals

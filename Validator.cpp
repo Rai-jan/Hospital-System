@@ -1,8 +1,8 @@
 #include "Validator.h"
 #include <climits>
-
-#pragma warning(disable : 4996)
+#pragma warning(disable: 4996)
 #define _CRT_SECURE_NO_WARNINGS
+
 bool Validator::validateID(const char* id) {
     if(id == nullptr || !isDigit(id)) return false;
     int idValue = CharToInt(id);

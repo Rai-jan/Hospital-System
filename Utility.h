@@ -17,3 +17,4 @@ void getTodayDate(char* buf);  // fills "DD-MM-YYYY"
 int compareDates(const char* d1, const char* d2); // -1 < 0 == 1 >
 int daysBetween(const char* earlier, const char* later);
 void clearInputBuffer();
+char* changeDateANdMonth(char*);

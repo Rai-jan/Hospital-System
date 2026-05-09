@@ -1,5 +1,13 @@
 #include "FileHandler.h"
 
+// Strip trailing \r and \n from a line (handles Windows CRLF files)
+static void stripCR(char* line) {
+    int len = getLength(line);
+    while (len > 0 && (line[len-1] == '\r' || line[len-1] == '\n')) {
+        line[--len] = '\0';
+    }
+}
+
 // Parse a CSV line into fields array, returns count
 int FileHandler::parseCSV(const char* line, char fields[][500], int maxFields) {
     int fieldIdx = 0;
@@ -8,6 +16,10 @@ int FileHandler::parseCSV(const char* line, char fields[][500], int maxFields) {
     for(int i = 0; i <= lineLen && fieldIdx < maxFields; i++) {
         if(line[i] == ',' || line[i] == '\0') {
             fields[fieldIdx][charIdx] = '\0';
+            // Strip \r from the end of each field (last field on CRLF line)
+            int flen = charIdx;
+            while(flen > 0 && (fields[fieldIdx][flen-1] == '\r' || fields[fieldIdx][flen-1] == '\n'))
+                fields[fieldIdx][--flen] = '\0';
             fieldIdx++;
             charIdx = 0;
         } else {
@@ -88,9 +100,10 @@ bool FileHandler::AddDischargedPatient(int id, const char* name, int age, char g
 
 void FileHandler::loadPatients(Storage<Patient>& store) {
     std::ifstream file;
-    if(!readFile(PATIENT, file)) return; // file may not exist yet
+    if(!readFile(PATIENT, file)) return;
     char line[1000];
     while(file.getline(line, sizeof(line))) {
+        stripCR(line);
         if(line[0] == '\0') continue;
         char fields[10][500];
         int n = parseCSV(line, fields, 10);
@@ -110,6 +123,7 @@ void FileHandler::loadDoctors(Storage<Doctor>& store) {
     if(!readFile(DOCTOR, file)) return;
     char line[1000];
     while(file.getline(line, sizeof(line))) {
+        stripCR(line);
         if(line[0] == '\0') continue;
         char fields[10][500];
         int n = parseCSV(line, fields, 10);
@@ -127,6 +141,7 @@ void FileHandler::loadAppointments(Storage<Appointment>& store) {
     if(!readFile(APPOINTMENT, file)) return;
     char line[1000];
     while(file.getline(line, sizeof(line))) {
+        stripCR(line);
         if(line[0] == '\0') continue;
         char fields[10][500];
         int n = parseCSV(line, fields, 10);
@@ -146,6 +161,7 @@ void FileHandler::loadBills(Storage<Bill>& store) {
     if(!readFile(BILL, file)) return;
     char line[1000];
     while(file.getline(line, sizeof(line))) {
+        stripCR(line);
         if(line[0] == '\0') continue;
         char fields[10][500];
         int n = parseCSV(line, fields, 10);
@@ -166,6 +182,7 @@ void FileHandler::loadPrescriptions(Storage<Prescription>& store) {
     if(!readFile(PRESCRIPTION, file)) return;
     char line[2000];
     while(file.getline(line, sizeof(line))) {
+        stripCR(line);
         if(line[0] == '\0') continue;
         char fields[10][500];
         int n = parseCSV(line, fields, 10);
@@ -247,6 +264,7 @@ int FileHandler::getMaxId(FileType type) {
     int maxId = 0;
     char line[2000];
     while(file.getline(line, sizeof(line))) {
+        stripCR(line);
         if(line[0] == '\0') continue;
         int id = CharToInt(line);
         if(id > maxId) maxId = id;
@@ -264,6 +282,7 @@ void FileHandler::printSecurityLog() {
     char line[500];
     bool hasData = false;
     while(file.getline(line, sizeof(line))) {
+        stripCR(line);
         if(line[0] != '\0') { std::cout << line << std::endl; hasData = true; }
     }
     file.close();

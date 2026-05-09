@@ -2,8 +2,9 @@
 #include <iostream>
 #include <ctime>
 #include <limits>
-#pragma warning(disable : 4996)
+#pragma warning(disable: 4996)
 #define _CRT_SECURE_NO_WARNINGS
+
 int getLength(const char* str) {
     if(str == nullptr) return 0;
     int length = 0;
@@ -139,22 +140,15 @@ bool strEqual(const char* a, const char* b) {
     return a[i] == '\0' && b[i] == '\0';
 }
 
-void getTodayDate(char* buf)  {
+void getTodayDate(char* buf) {
     time_t t = time(0);
     tm* now = localtime(&t);
     int d = now->tm_mday, m = now->tm_mon + 1, y = now->tm_year + 1900;
     // DD-MM-YYYY
-    buf[0] = '0' + d/10; 
-    buf[1] = '0' + d%10;
-    buf[2] = '-';
-    buf[3] = '0' + m/10; 
-    buf[4] = '0' + m%10;
-    buf[5] = '-';
-    buf[6] = '0' + y/1000; 
-    buf[7] = '0' + (y/100)%10;
-    buf[8] = '0' + (y/10)%10;
-    buf[9] = '0' + y%10; 
-    buf[10] = '\0';
+    buf[0] = '0' + d/10; buf[1] = '0' + d%10; buf[2] = '-';
+    buf[3] = '0' + m/10; buf[4] = '0' + m%10; buf[5] = '-';
+    buf[6] = '0' + y/1000; buf[7] = '0' + (y/100)%10;
+    buf[8] = '0' + (y/10)%10; buf[9] = '0' + y%10; buf[10] = '\0';
 }
 
 // Compare DD-MM-YYYY dates. Returns -1 if d1<d2, 0 if equal, 1 if d1>d2
@@ -187,4 +181,16 @@ int daysBetween(const char* earlier, const char* later) {
 void clearInputBuffer() {
     std::cin.clear();
     std::cin.ignore(10000, '\n');
+}
+char* changeDateAndMonth( char* dat) {
+    char temp[11];
+    temp[0] = dat[3];
+    temp[1] = dat[2];
+    temp[2] = dat[2];
+    temp[3] = dat[0];
+    temp[4] = dat[1];
+    for (int i = 0; i < 11; i++) {
+        temp[i] = dat[i];
+    }
+    return temp;
 }
