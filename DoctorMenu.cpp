@@ -42,13 +42,8 @@ void DoctorMenu::viewTodaysAppointments() {
     int idx[200]; int k = 0;
     for(int i = 0; i < appointments.getCount(); i++) {
         Appointment* a = appointments.get(i);
-        const char* date = a->getDate();
-        int len = strlen(date);
-        char tempdate[11];
-        for (int i = 0; i < len; i++) {
-            tempdate[i] = date[i];
-        }
-        if(a->getDoctorId() == doctor->getId() && strEqual(changeDateANdMonth(tempdate), today)) {
+        
+        if(a->getDoctorId() == doctor->getId() && strEqual(a->getDate(), today)) {
             idx[k++] = i; count++;
         }
     }

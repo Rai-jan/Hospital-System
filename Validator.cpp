@@ -8,21 +8,45 @@ bool Validator::validateID(const char* id) {
     int idValue = CharToInt(id);
     return idValue > 0;
 }
-
 bool Validator::validateDate(const char* date) {
-    if(date == nullptr || getLength(date) != 10) return false;
-    if(date[2] != '-' || date[5] != '-') return false;
-    char dayStr[3], monthStr[3], yearStr[5];
-    getPart(dayStr, date, 0, 2);
-    getPart(monthStr, date, 3, 5);
-    getPart(yearStr, date, 6, 10);
-    if(!isDigit(dayStr) || !isDigit(monthStr) || !isDigit(yearStr)) return false;
-    int day = CharToInt(dayStr), month = CharToInt(monthStr), year = CharToInt(yearStr);
+    if (!date || getLength(date) != 10) return false;
+    if (date[2] != '-' || date[5] != '-') return false;
+
+    char dStr[3], mStr[3], yStr[5];
+    getPart(dStr, date, 0, 2);
+    getPart(mStr, date, 3, 5);
+    getPart(yStr, date, 6, 10);
+
+    if (!isDigit(dStr) || !isDigit(mStr) || !isDigit(yStr)) return false;
+
+    int d = CharToInt(dStr);
+    int m = CharToInt(mStr);
+    int y = CharToInt(yStr);
+
     time_t t = time(0);
     tm* now = localtime(&t);
-    int current_year = now->tm_year + 1900;
-    if(day < 1 || day > 31 || month < 1 || month > 12) return false;
-    if(year < current_year || year > current_year + 1) return false;
+    int cd = now->tm_mday;
+    int cm = now->tm_mon + 1;
+    int cy = now->tm_year + 1900;
+
+    if (y < cy || y > cy + 1) return false;
+    if (m < 1 || m > 12) return false;
+
+    int daysInMonth[] = { 31,28,31,30,31,30,31,31,30,31,30,31 };
+
+    // leap year check
+    if ((y % 400 == 0) || (y % 4 == 0 && y % 100 != 0)) {
+        daysInMonth[1] = 29;
+    }
+
+    if (d < 1 || d > daysInMonth[m - 1]) return false;
+
+    // reject past dates in current year
+    if (y == cy) {
+        if (m < cm) return false;
+        if (m == cm && d < cd) return false;
+    }
+
     return true;
 }
 

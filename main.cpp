@@ -3,6 +3,7 @@
 #define _CRT_SECURE_NO_WARNINGS
 
 #include <SFML/Graphics.hpp>
+#include<SFML/Audio.hpp>
 #include <cstring>
 #include <cstdio>
 #include <cmath>
@@ -26,9 +27,7 @@
 #include "PatientMenu.h"
 #include "DoctorMenu.h"
 
-// ============================================================
-//  Colour palette  (#151B54 deep-navy theme)
-// ============================================================
+
 namespace C {
     const sf::Color BG{ 0x15, 0x1B, 0x54, 0xFF };
     const sf::Color PANEL{ 0x1A, 0x24, 0x6E, 0xFF };
@@ -2302,9 +2301,9 @@ public:
         window.setFramerateLimit(60);
 
         // Load fonts ? use system fallback if custom not found
-        if (!fontBold.openFromFile("arial.ttf"))
+        if (!fontBold.openFromFile("Special-bold.otf"))
             fontBold.openFromFile("C:/Windows/Fonts/arialbd.ttf");
-        if (!fontReg.openFromFile("arial.ttf"))
+        if (!fontReg.openFromFile("Special.otf"))
             fontReg.openFromFile("C:/Windows/Fonts/arial.ttf");
 
         // Init list view
@@ -2352,6 +2351,20 @@ public:
 //  main  ? no globals, single Application instance on stack
 
 int main() {
+
+    sf::Music music;
+
+    // 2. Open an audio file (ogg, wav, or flac)
+    if (!music.openFromFile("music.mp3")) {
+        std::cout << "cannot open file" << std::endl;
+    }
+
+   
+    music.setVolume(20.f);    // Reduce volume to 50%
+    music.setLooping(true);   // Make it loop when it ends
+
+    // 4. Play the music
+    music.play();
     Application app;
     app.run();
     return 0;

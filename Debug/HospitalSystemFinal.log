@@ -1,2 +1,4 @@
-﻿DoctorMenu.obj : error LNK2019: unresolved external symbol "char * __cdecl changeDateANdMonth(char *)" (?changeDateANdMonth@@YAPADPAD@Z) referenced in function "private: void __thiscall DoctorMenu::viewTodaysAppointments(void)" (?viewTodaysAppointments@DoctorMenu@@AAEXXZ)
-C:\Users\RMAJ\Desktop\Project\source\repos\HospitalSystemFinal\Debug\HospitalSystemFinal.exe : fatal error LNK1120: 1 unresolved externals
+﻿  main.cpp
+C:\Users\RMAJ\Desktop\Project\source\repos\HospitalSystemFinal\HospitalSystemFinal\main.cpp(2305,34): warning C4834: discarding return value of function with [[nodiscard]] attribute
+C:\Users\RMAJ\Desktop\Project\source\repos\HospitalSystemFinal\HospitalSystemFinal\main.cpp(2307,33): warning C4834: discarding return value of function with [[nodiscard]] attribute
+  HospitalSystemFinal.vcxproj -> C:\Users\RMAJ\Desktop\Project\source\repos\HospitalSystemFinal\Debug\HospitalSystemFinal.exe
