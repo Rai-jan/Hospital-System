@@ -1,0 +1,57 @@
+cmake_minimum_required(VERSION 3.10)
+
+project(HospitalSystem)
+
+include(FetchContent)
+FetchContent_Declare(SFML
+    GIT_REPOSITORY https://github.com/SFML/SFML.git
+    GIT_TAG 3.0.0
+    GIT_SHALLOW ON
+    EXCLUDE_FROM_ALL
+    SYSTEM)
+
+FetchContent_MakeAvailable(SFML)
+
+
+# 5. Create executable
+add_executable(HospitalSystem main.cpp
+    Admin.cpp
+    Admin.h
+    Appointment.cpp
+    Appointment.h
+    Bill.cpp
+    Bill.h
+    Doctor.cpp
+    Doctor.h
+    DoctorMenu.cpp
+    DoctorMenu.h
+    FileHandler.h
+    FileHandler.cpp
+    FileNotFoundException.cpp
+    FileNotFoundException.h
+    HospitalException.cpp
+    HospitalException.h
+    InsufficientFundsException.cpp
+    InsufficientFundsException.h
+    InvalidInputException.h
+    InvalidInputException.cpp
+    Patient.cpp
+    Patient.h
+    PatientMenu.cpp
+    PatientMenu.h
+    person.cpp
+    person.h
+    Prescription.cpp
+    Prescription.h
+    Storage.h
+    Validator.h
+    Validator.cpp
+    SlotUnavailableException.h
+    SlotUnavailableException.cpp
+    Utility.h
+    Utility.cpp
+    Types.h
+    
+)
+
+target_link_libraries(HospitalSystem PRIVATE SFML::Graphics SFML::Window SFML::System)
