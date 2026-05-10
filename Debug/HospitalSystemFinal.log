@@ -1,4 +1,4 @@
 ﻿  main.cpp
-C:\Users\RMAJ\Desktop\Project\source\repos\HospitalSystemFinal\HospitalSystemFinal\main.cpp(2305,34): warning C4834: discarding return value of function with [[nodiscard]] attribute
-C:\Users\RMAJ\Desktop\Project\source\repos\HospitalSystemFinal\HospitalSystemFinal\main.cpp(2307,33): warning C4834: discarding return value of function with [[nodiscard]] attribute
+C:\Users\RMAJ\Desktop\Project\source\repos\HospitalSystemFinal\HospitalSystemFinal\main.cpp(3276,25): warning C4834: discarding return value of function with [[nodiscard]] attribute
+C:\Users\RMAJ\Desktop\Project\source\repos\HospitalSystemFinal\HospitalSystemFinal\main.cpp(3278,24): warning C4834: discarding return value of function with [[nodiscard]] attribute
   HospitalSystemFinal.vcxproj -> C:\Users\RMAJ\Desktop\Project\source\repos\HospitalSystemFinal\Debug\HospitalSystemFinal.exe

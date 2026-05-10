@@ -2,13 +2,13 @@
 #include <iostream>
 
 Person::Person() : id(0) {
-    name[0] = '\0'; contact[0] = '\0'; password[0] = '\0';
+	name[0] = '\0'; contact[0] = '\0'; password[0] = '\0';
 }
 
 Person::Person(int id, const char* name, const char* contact, const char* password) : id(id) {
-    copyarray(this->name, name, getLength(name));
-    copyarray(this->contact, contact, getLength(contact));
-    copyarray(this->password, password, getLength(password));
+	copyarray(this->name, name, getLength(name));
+	copyarray(this->contact, contact, getLength(contact));
+	copyarray(this->password, password, getLength(password));
 }
 
 int Person::getId() const { return id; }
@@ -22,5 +22,5 @@ void Person::setContact(const char* c) { copyarray(contact, c, getLength(c)); }
 void Person::setPassword(const char* p) { copyarray(password, p, getLength(p)); }
 
 bool Person::checkPassword(const char* pwd) const {
-    return strEqual(password, pwd);
+	return strEqual(password, pwd);
 }

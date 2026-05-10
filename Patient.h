@@ -6,7 +6,7 @@ class Patient : public Person {
     private:
         int age;
         char gender;   // 'M' or 'F'
-        long long balance; // stored as PKR (whole number, long long for large amounts)
+        long long balance; 
     public:
         Patient();
         Patient(int id, const char* name, int age, char gender,

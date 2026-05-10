@@ -9,24 +9,24 @@
 #include "Validator.h"
 
 class DoctorMenu {
-    private:
-        Doctor* doctor;
-        Storage<Patient>& patients;
-        Storage<Appointment>& appointments;
-        Storage<Prescription>& prescriptions;
-        Storage<Bill>& bills;
+private:
+	Doctor* doctor;
+	Storage<Patient>& patients;
+	Storage<Appointment>& appointments;
+	Storage<Prescription>& prescriptions;
+	Storage<Bill>& bills;
 
-        void viewTodaysAppointments();
-        void markComplete();
-        void markNoShow();
-        void writePrescription();
-        void viewPatientHistory();
+	void viewTodaysAppointments();
+	void markComplete();
+	void markNoShow();
+	void writePrescription();
+	void viewPatientHistory();
 
-    public:
-        DoctorMenu(Doctor* d,
-                   Storage<Patient>& patients,
-                   Storage<Appointment>& appointments,
-                   Storage<Prescription>& prescriptions,
-                   Storage<Bill>& bills);
-        void run();
+public:
+	DoctorMenu(Doctor* d,
+		Storage<Patient>& patients,
+		Storage<Appointment>& appointments,
+		Storage<Prescription>& prescriptions,
+		Storage<Bill>& bills);
+	void run();
 };

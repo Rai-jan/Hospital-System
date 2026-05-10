@@ -12,32 +12,32 @@
 #include "InvalidInputException.h"
 
 class PatientMenu {
-    private:
-        Patient* patient;
-        Storage<Patient>& patients;
-        Storage<Doctor>& doctors;
-        Storage<Appointment>& appointments;
-        Storage<Bill>& bills;
-        Storage<Prescription>& prescriptions;
+private:
+	Patient* patient;
+	Storage<Patient>& patients;
+	Storage<Doctor>& doctors;
+	Storage<Appointment>& appointments;
+	Storage<Bill>& bills;
+	Storage<Prescription>& prescriptions;
 
-        void bookAppointment();
-        void cancelAppointment();
-        void viewAppointments();
-        void viewMedicalRecords();
-        void viewBills();
-        void payBill();
-        void topUpBalance();
+	void bookAppointment();
+	void cancelAppointment();
+	void viewAppointments();
+	void viewMedicalRecords();
+	void viewBills();
+	void payBill();
+	void topUpBalance();
 
-        bool isSlotTaken(int doctorId, const char* date, const char* timeSlot);
-        void displayAvailableSlots(int doctorId, const char* date);
+	bool isSlotTaken(int doctorId, const char* date, const char* timeSlot);
+	void displayAvailableSlots(int doctorId, const char* date);
 
-    public:
-        PatientMenu(Patient* p,
-                    Storage<Patient>& patients,
-                    Storage<Doctor>& doctors,
-                    Storage<Appointment>& appointments,
-                    Storage<Bill>& bills,
-                    Storage<Prescription>& prescriptions);
+public:
+	PatientMenu(Patient* p,
+		Storage<Patient>& patients,
+		Storage<Doctor>& doctors,
+		Storage<Appointment>& appointments,
+		Storage<Bill>& bills,
+		Storage<Prescription>& prescriptions);
 
-        void run();
+	void run();
 };
